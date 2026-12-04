@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="Arial, sans-serif">
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <text x="600" y="42" text-anchor="middle" font-size="29" font-weight="700" fill="#111827">Arquitetura — Amazon Redshift para Analytics</text>
+  <text x="600" y="70" text-anchor="middle" font-size="15" fill="#4b5563">Carga de dados do S3, consultas SQL e monitoramento do data warehouse</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#374151"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- S3 -->
+  <rect x="35" y="150" width="240" height="170" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="155" y="184" text-anchor="middle" font-size="19" font-weight="700" fill="#047857">Amazon S3</text>
+  <text x="155" y="208" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">Bucket de dados</text>
+  <text x="155" y="232" text-anchor="middle" font-size="12" fill="#4b5563">entrada/vendas.csv</text>
+  <text x="155" y="254" text-anchor="middle" font-size="12" fill="#4b5563">dados fictícios</text>
+  <text x="155" y="276" text-anchor="middle" font-size="12" fill="#4b5563">mesma região do cluster</text>
+
+  <!-- IAM Role -->
+  <rect x="35" y="365" width="240" height="130" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="155" y="397" text-anchor="middle" font-size="18" font-weight="700" fill="#c2410c">IAM Role</text>
+  <text x="155" y="421" text-anchor="middle" font-size="12" fill="#374151">Role-Redshift-S3</text>
+  <text x="155" y="443" text-anchor="middle" font-size="12" fill="#4b5563">leitura no bucket</text>
+  <text x="155" y="465" text-anchor="middle" font-size="12" fill="#4b5563">sem credenciais fixas</text>
+
+  <!-- VPC / Redshift cluster -->
+  <rect x="325" y="100" width="540" height="470" rx="18" fill="#f9fafb" stroke="#6b7280" stroke-width="2" stroke-dasharray="8 4"/>
+  <text x="595" y="130" text-anchor="middle" font-size="18" font-weight="700" fill="#374151">Amazon VPC — cluster Redshift</text>
+
+  <rect x="365" y="155" width="460" height="375" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="595" y="184" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">Amazon Redshift</text>
+  <text x="595" y="205" text-anchor="middle" font-size="12" fill="#4b5563">cluster provisionado — banco dev</text>
+
+  <!-- Leader node -->
+  <rect x="405" y="230" width="380" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="595" y="258" text-anchor="middle" font-size="16" font-weight="700" fill="#1e40af">Nó líder</text>
+  <text x="595" y="280" text-anchor="middle" font-size="12" fill="#374151">recebe conexões, planeja e coordena consultas</text>
+  <text x="595" y="298" text-anchor="middle" font-size="11" fill="#6b7280">endpoint na porta 5439</text>
+
+  <!-- Compute nodes -->
+  <rect x="405" y="350" width="115" height="75" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.8"/>
+  <text x="462" y="380" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Compute</text>
+  <text x="462" y="400" text-anchor="middle" font-size="11" fill="#4b5563">nó 1</text>
+
+  <rect x="537" y="350" width="115" height="75" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.8"/>
+  <text x="594" y="380" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Compute</text>
+  <text x="594" y="400" text-anchor="middle" font-size="11" fill="#4b5563">nó 2</text>
+
+  <rect x="669" y="350" width="115" height="75" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.8"/>
+  <text x="726" y="380" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Compute</text>
+  <text x="726" y="400" text-anchor="middle" font-size="11" fill="#4b5563">nó N</text>
+
+  <line x1="595" y1="310" x2="462" y2="350" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="595" y1="310" x2="594" y2="350" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="595" y1="310" x2="726" y2="350" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- data warehouse label -->
+  <text x="595" y="470" text-anchor="middle" font-size="12" font-weight="700" fill="#374151">Data warehouse colunar</text>
+  <text x="595" y="490" text-anchor="middle" font-size="11" fill="#4b5563">tabelas, schemas e dados analíticos</text>
+
+  <!-- Query Editor -->
+  <rect x="910" y="130" width="250" height="145" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="1035" y="162" text-anchor="middle" font-size="17" font-weight="700" fill="#6d28d9">Query Editor v2</text>
+  <text x="1035" y="186" text-anchor="middle" font-size="12" fill="#374151">console da AWS</text>
+  <text x="1035" y="208" text-anchor="middle" font-size="12" fill="#4b5563">SQL no navegador</text>
+  <text x="1035" y="230" text-anchor="middle" font-size="12" fill="#4b5563">resultados e histórico</text>
+  <text x="1035" y="252" text-anchor="middle" font-size="12" fill="#4b5563">sem instalar cliente</text>
+
+  <!-- SQL / BI clients -->
+  <rect x="910" y="315" width="250" height="105" rx="14" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.8"/>
+  <text x="1035" y="345" text-anchor="middle" font-size="16" font-weight="700" fill="#374151">Clientes SQL / BI</text>
+  <text x="1035" y="368" text-anchor="middle" font-size="12" fill="#4b5563">ferramentas de análise</text>
+  <text x="1035" y="390" text-anchor="middle" font-size="12" fill="#4b5563">conexão no endpoint</text>
+
+  <!-- CloudWatch -->
+  <rect x="910" y="465" width="250" height="105" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="1035" y="495" text-anchor="middle" font-size="16" font-weight="700" fill="#92400e">Amazon CloudWatch</text>
+  <text x="1035" y="518" text-anchor="middle" font-size="12" fill="#78350f">métricas do cluster</text>
+  <text x="1035" y="540" text-anchor="middle" font-size="12" fill="#78350f">logs e alarmes</text>
+
+  <!-- S3 to Redshift COPY -->
+  <path d="M275 235 C310 235, 330 260, 365 270" fill="none" stroke="#059669" stroke-width="2.6" marker-end="url(#arrow)"/>
+  <text x="315" y="215" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">COPY</text>
+  <text x="315" y="230" text-anchor="middle" font-size="10" fill="#047857">S3 → tabela</text>
+
+  <!-- IAM to S3 -->
+  <line x1="155" y1="365" x2="155" y2="320" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+  <text x="185" y="345" text-anchor="middle" font-size="10" fill="#c2410c">autoriza leitura</text>
+
+  <!-- Query Editor to leader -->
+  <line x1="910" y1="205" x2="785" y2="270" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <text x="860" y="235" text-anchor="middle" font-size="10" fill="#6d28d9">consulta SQL</text>
+
+  <!-- BI to leader -->
+  <line x1="910" y1="360" x2="785" y2="295" stroke="#4b5563" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="865" y="330" text-anchor="middle" font-size="10" fill="#374151">consulta SQL</text>
+
+  <!-- Redshift to CloudWatch -->
+  <path d="M825 430 C865 455, 885 490, 910 505" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+  <text x="875" y="460" text-anchor="middle" font-size="10" fill="#92400e">métricas / logs</text>
+
+  <!-- legend -->
+  <text x="40" y="600" font-size="12" font-weight="700" fill="#374151">Legenda:</text>
+  <line x1="40" y1="622" x2="85" y2="622" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="95" y="626" font-size="11" fill="#4b5563">carga de dados</text>
+  <line x1="240" y1="622" x2="285" y2="622" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="295" y="626" font-size="11" fill="#4b5563">consulta SQL</text>
+  <line x1="420" y1="622" x2="465" y2="622" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+  <text x="475" y="626" font-size="11" fill="#4b5563">monitoramento</text>
+  <line x1="590" y1="622" x2="635" y2="622" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+  <text x="645" y="626" font-size="11" fill="#4b5563">autorização IAM</text>
+</svg>
